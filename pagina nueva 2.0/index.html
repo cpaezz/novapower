@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPower</title>
+<link rel="icon" href="img/icon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;900&display=swap" rel="stylesheet">
+
+<!-- Frameworks de animación -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.0/gsap.min.js"></script>
+
+<style>
+:root {
+  --bg: #000;
+  --text: #fff;
+  --card: #111;
+  --accent: #fff;
+  --border-btn: #555;
+}
+.light {
+  --bg: #f5f5f5;
+  --text: #111;
+  --card: #fff;
+  --accent: #000;
+  --border-btn: #000;
+}
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+  overflow: auto;
+  scrollbar-width: none; /* Firefox */
+}
+body::-webkit-scrollbar { 
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: var(--bg);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  font-weight: 900;
+  font-size: 20px;
+}
+.logo img {
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+}
+.nav-right button {
+  background: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-right img { width: 30px; height: 30px; }
+
+/* BUTTONS */
+.btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-btn);
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.primary {
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+}
+.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-btn);
+}
+.btn:hover { opacity: 0.85; }
+
+/* HERO */
+.hero {
+  height: 90vh;
+  background: url("img/hero.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+.hero h1, .hero p { color: #fff !important; }
+.hero h1 { font-size: 3rem; font-weight: 900; }
+.hero p { opacity: 0.8; }
+
+/* SECTIONS */
+section { padding: 60px 20px; text-align: center; }
+
+/* ABOUT (JUSTIFICADO) */
+#aboutSection p { text-align: justify; }
+
+/* PRODUCTS GRID */
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; max-width: 1000px; margin: auto; }
+
+/* CARD */
+.card { background: var(--card); border-radius: 15px; overflow: hidden; transition: 0.3s; cursor: pointer; }
+.card img { width: 100%; height: 200px; object-fit: cover; }
+.card-content { padding: 15px; }
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.8);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.modal-content {
+  background: var(--card);
+  border-radius: 15px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+.modal-content img { width: 100%; border-radius: 10px; object-fit: cover; margin-top: 20px; }
+.modal-content .specs { margin-top: 15px; font-size: 14px; text-align: left; }
+
+/* CLOSE BUTTON */
+.close-btn { 
+  position: absolute; 
+  top: 10px; 
+  right: 10px; 
+  background:none; 
+  border:none; 
+  font-size: 20px; 
+  cursor: pointer; 
+  color: var(--text); 
+  z-index: 2;
+}
+
+/* FOOTER */
+footer { padding: 40px; text-align: center; opacity: 0.6; }
+
+/* BOTON VOLVER */
+#volver { margin: 20px auto 0; display: block; }
+
+/* HIDDEN */
+.hidden { display: none; }
+
+/* RESPONSIVE */
+@media(max-width:600px){ .hero h1 { font-size: 2rem; } }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="img/icon.png" alt="Logo NovaPower">
+    NovaPower
+  </div>
+  <div class="nav-right">
+    <button id="themeBtn" onclick="toggleTheme()">
+      <img id="themeImg" src="img/mood1.png" alt="Modo">
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="heroSection" class="hero" data-aos="fade-up">
+  <div class="hero-content">
+    <h1 data-aos="fade-right">Energía portátil para cualquier situación</h1>
+    <p data-aos="fade-left">Soluciones modernas de energía para hogar, viajes y emergencias.</p>
+    <div class="hero-buttons">
+      <button class="btn primary" onclick="mostrarCatalogo()" data-aos="zoom-in">Ver catálogo</button>
+      <button class="btn secondary" onclick="scrollContacto()" data-aos="zoom-in">Contacto</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="aboutSection" data-aos="fade-up">
+  <h2>Sobre NovaPower</h2>
+  <p>
+    NovaPower nace no solo como una empresa de tecnología, sino como una respuesta contundente y necesaria ante la fragilidad energética que ha marcado el ritmo de vida en México durante décadas. Por años, las familias mexicanas han tenido que aprender a vivir bajo la incertidumbre de los constantes apagones, viendo cómo tormentas repentinas o la saturación de la red eléctrica nacional interrumpen cenas familiares, dañan electrodomésticos costosos y detienen el aprendizaje de los más jóvenes en plena noche de estudios. Esta vulnerabilidad histórica ha dejado una huella de frustración en los hogares, donde la falta de luz no es solo una molestia técnica, sino una amenaza directa al bienestar y la seguridad del núcleo familiar. En <strong>NovaPower</strong>, entendemos que la energía es el pulso que mantiene vivo un hogar; por ello, nuestras estaciones de poder de última generación están diseñadas para ser el escudo definitivo contra la oscuridad, ofreciendo una independencia energética sin precedentes que permite que, mientras el resto de la colonia queda en silencio y sombras, tu casa siga siendo un faro de estabilidad. Al integrar nuestras soluciones en el día a día, las familias mexicanas pueden finalmente respirar tranquilas, sabiendo que los alimentos en el refrigerador se mantendrán frescos, que los dispositivos médicos vitales no dejarán de funcionar y que la conexión con el mundo permanecerá intacta, transformando el miedo al próximo corte de luz en la confianza absoluta de tener el control total de su propio destino eléctrico.
+  </p>
+</section>
+
+<!-- PRODUCTS -->
+<section id="catalogo" class="hidden" data-aos="fade-up">
+  <h2>Catálogo</h2>
+  <div class="products">
+    <div class="card" onclick="abrirModal('producto1')" data-aos="flip-left">
+      <img src="img/producto1.jpg">
+      <div class="card-content">
+        <h3>NovaPower Mini 300</h3>
+        <button class="btn secondary">Ver más</button>
+      </div>
+    </div>
+    <div class="card" onclick="abrirModal('producto2')" data-aos="flip-left">
+      <img src="img/producto2.jpg">
+      <div class="card-content">
+        <h3>NovaPower Max 800</h3>
+        <button class="btn secondary">Ver más</button>
+      </div>
+    </div>
+    <div class="card" onclick="abrirModal('producto3')" data-aos="flip-left">
+      <img src="img/producto3.jpg">
+      <div class="card-content">
+        <h3>NovaPower Pro 1500</h3>
+        <button class="btn secondary">Ver más</button>
+      </div>
+    </div>
+  </div>
+  <button id="volver" class="btn secondary" onclick="volverInicio()">Volver al inicio</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto" data-aos="fade-up">
+  <h2>Contacto</h2>
+  <p>Email: contacto@novapower.com</p>
+  <p>Tel: +52 123 456 7890</p>
+  <p>Ubicación: Ciudad de México</p>
+</section>
+
+<!-- MODALS -->
+<div id="producto1" class="modal">
+  <div class="modal-content" data-aos="zoom-in">
+    <button class="close-btn" onclick="cerrarModal('producto1')">&times;</button>
+    <img src="img/producto1.jpg">
+    <div class="specs">
+      <h3>NovaPower Mini 300</h3>
+      Capacidad: 300Wh<br>
+      Puertos: USB, AC, DC<br>
+      Peso: 3kg<br>
+      Ideal para viajes cortos
+    </div>
+  </div>
+</div>
+<div id="producto2" class="modal">
+  <div class="modal-content" data-aos="zoom-in">
+    <button class="close-btn" onclick="cerrarModal('producto2')">&times;</button>
+    <img src="img/producto2.jpg">
+    <div class="specs">
+      <h3>NovaPower Max 800</h3>
+      Capacidad: 800Wh<br>
+      Puertos: USB-C, AC x2<br>
+      Peso: 6kg<br>
+      Ideal para camping y trabajo remoto
+    </div>
+  </div>
+</div>
+<div id="producto3" class="modal">
+  <div class="modal-content" data-aos="zoom-in">
+    <button class="close-btn" onclick="cerrarModal('producto3')">&times;</button>
+    <img src="img/producto3.jpg">
+    <div class="specs">
+      <h3>NovaPower Pro 1500</h3>
+      Capacidad: 1500Wh<br>
+      Puertos: USB, AC x4, DC<br>
+      Peso: 10kg<br>
+      Ideal para emergencias y hogar
+    </div>
+  </div>
+</div>
+
+<footer data-aos="fade-up">© 2026 NovaPower - Todos los derechos reservados</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({ duration: 800, once: true });
+
+function toggleTheme(){
+  const body = document.body;
+  body.classList.toggle("light");
+  const img = document.getElementById("themeImg");
+  img.src = body.classList.contains("light") ? "img/mood2.png" : "img/mood1.png";
+}
+
+function mostrarCatalogo(){
+  document.getElementById("heroSection").classList.add("hidden");
+  document.getElementById("aboutSection").classList.add("hidden");
+  document.getElementById("contacto").classList.add("hidden");
+  document.getElementById("catalogo").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function volverInicio(){
+  document.getElementById("heroSection").classList.remove("hidden");
+  document.getElementById("aboutSection").classList.remove("hidden");
+  document.getElementById("contacto").classList.remove("hidden");
+  document.getElementById("catalogo").classList.add("hidden");
+  window.scrollTo(0,0);
+}
+
+function abrirModal(id){
+  const modal = document.getElementById(id);
+  modal.style.display = "flex";
+  gsap.from(modal.querySelector(".modal-content"), { scale: 0.5, opacity: 0, duration: 0.5 });
+}
+function cerrarModal(id){ document.getElementById(id).style.display = "none"; }
+function scrollContacto(){ document.getElementById("contacto").scrollIntoView({behavior:"smooth"}); }
+</script>
+
+</body>
+</html>
